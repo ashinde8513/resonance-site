@@ -71,16 +71,11 @@ for (const width of [320, 768, 1024, 1440]) {
   });
 }
 
-test('photos load, details expand, social links are labelled', async ({ page }) => {
+test('no photos (Arya, 2026-12-01), details expand, social links are labelled', async ({ page }) => {
   const errors = trackPageErrors(page);
   for (const url of ['/index.html', '/founder/']) {
     await page.goto(url, { waitUntil: 'load' });
-    const imgs = page.locator('main img');
-    for (const img of await imgs.all()) {
-      await img.scrollIntoViewIfNeeded();
-      await expect(img).toHaveAttribute('alt', /\S{10,}/);
-      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
-    }
+    expect(await page.locator('main img, main picture').count()).toBe(0);
     for (const link of await page.locator('.social-links a').all()) {
       await expect(link).toHaveAttribute('rel', /noopener/);
       await expect(link.locator('.sr-only')).toContainText('opens in new tab');
