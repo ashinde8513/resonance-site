@@ -48,7 +48,8 @@ for (const width of [320, 768, 1024, 1440]) {
   test(`no overlapping text in product lists at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const url of ['/index.html', '/founder/']) {
-      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      await page.goto(url, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready); // measure after web fonts swap in
       const clashes = await page.evaluate(() => {
         const out: string[] = [];
         const groups = document.querySelectorAll('.built-list a, .work-card');
@@ -69,3 +70,22 @@ for (const width of [320, 768, 1024, 1440]) {
     }
   });
 }
+
+test('no photos (Arya, 2026-12-01), details expand, social links are labelled', async ({ page }) => {
+  const errors = trackPageErrors(page);
+  for (const url of ['/index.html', '/founder/']) {
+    await page.goto(url, { waitUntil: 'load' });
+    expect(await page.locator('main img, main picture').count()).toBe(0);
+    for (const link of await page.locator('.social-links a').all()) {
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link.locator('.sr-only')).toContainText('opens in new tab');
+    }
+  }
+  await page.goto('/index.html');
+  expect(await page.locator('.site-foot .social-links a').count()).toBe(8);
+  for (const s of await page.locator('.work-more summary').all()) await s.click();
+  await expect(page.locator('#drop .work-more')).toContainText('Supabase');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});
