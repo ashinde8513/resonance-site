@@ -22,3 +22,23 @@ test('homepage loads, titled, with core content and no console errors', async ({
   await expect(page.locator('body')).not.toBeEmpty();
   expect(errors).toEqual([]);
 });
+
+test('founder page loads with bio, portfolio links and no console errors', async ({ page }) => {
+  const errors = trackPageErrors(page);
+  const res = await page.goto('/founder/', { waitUntil: 'domcontentloaded' });
+  expect(res?.status()).toBeLessThan(400);
+  await expect(page).toHaveTitle(/Arya Shinde/);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Arya');
+  for (const id of ['drop', 'live', 'coastline']) {
+    await expect(page.locator(`.built-list a[href="/#${id}"]`)).toBeVisible();
+  }
+  expect(errors).toEqual([]);
+});
+
+test('homepage portfolio has a card per product, each anchor target exists', async ({ page }) => {
+  await page.goto('/index.html', { waitUntil: 'domcontentloaded' });
+  for (const id of ['drop', 'live', 'coastline']) {
+    await expect(page.locator(`#work #${id}`)).toBeVisible();
+  }
+  await expect(page.locator('#drop a[href*="apps.apple.com"]')).toBeVisible();
+});

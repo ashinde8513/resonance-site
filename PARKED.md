@@ -11,4 +11,6 @@
   something (investor page, portfolio, hiring).
 - **State at park:** live on GitHub Pages, branch main, clean.
 
-Agents: no work here. Do not open SEO/perf PRs.
+**Resumed 2026-11-30** for the portfolio trigger (founder page + product cards), assigned by the Main coordinator. Merge still needs Arya.
+
+Agents: no work here outside that assignment. Do not open SEO/perf PRs.
