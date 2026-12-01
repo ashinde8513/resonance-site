@@ -42,3 +42,30 @@ test('homepage portfolio has a card per product, each anchor target exists', asy
   }
   await expect(page.locator('#drop a[href*="apps.apple.com"]')).toBeVisible();
 });
+
+// Regression: "Stage & Sound" once overflowed into its description on /founder/.
+for (const width of [320, 768, 1024, 1440]) {
+  test(`no overlapping text in product lists at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const url of ['/index.html', '/founder/']) {
+      await page.goto(url, { waitUntil: 'domcontentloaded' });
+      const clashes = await page.evaluate(() => {
+        const out: string[] = [];
+        const groups = document.querySelectorAll('.built-list a, .work-card');
+        groups.forEach((g) => {
+          const kids = Array.from(g.querySelectorAll('.built-name, .built-desc, .work-status, .work-kind, .work-name, .work-desc, .work-go'));
+          const boxes = kids.map((k) => k.getBoundingClientRect());
+          for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+            const a = boxes[i], b = boxes[j];
+            if (a.width && b.width && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1)
+              out.push(`${kids[i].className} x ${kids[j].className} in ${(g.textContent || '').trim().slice(0, 30)}`);
+          }
+          const r = g.getBoundingClientRect();
+          kids.forEach((k) => { if (k.getBoundingClientRect().right > r.right + 1) out.push(`${k.className} overflows card`); });
+        });
+        return out;
+      });
+      expect(clashes, url).toEqual([]);
+    }
+  });
+}
