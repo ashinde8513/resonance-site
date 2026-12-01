@@ -162,6 +162,29 @@
             </div>
             <h3 class="work-name">Drop</h3>
             <p class="work-desc">Every EDM concert, festival, and club night — discovered, tracked, and one tap from official tickets.</p>
+            <details class="work-more">
+              <summary>How it's built &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>A social concert app for EDM fans: discover shows, see which friends are going, plan the night together, and keep an accurate record of every set you've seen, with ratings, recaps and a year-end Wrapped.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>The iOS and Android app in React Native with Expo, from one codebase.</li>
+                <li>A Supabase backend: Postgres with row-level security on user data, plus serverless functions for push alerts, music imports, account deletion and more.</li>
+                <li>Event-ingestion pipelines that pull listings from ticketing partners and venue calendars, de-duplicate them, and keep every ticket link pointing to an official seller.</li>
+                <li>The companion website, trydropapp.com.</li>
+                <li>Self-hosted CI and an AI-agent development workflow, so a one-person studio can ship tested releases continuously.</li>
+              </ul>
+              <h4>Where it stands</h4>
+              <p>Live on the App Store and Google Play. Current work: helping new users get to their first show faster, and adding more venues and ticket sources.</p>
+            </details>
+            <ul class="social-links" aria-label="Drop on social media">
+                <li><a href="https://www.instagram.com/trydropapp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Drop on Instagram, opens in new tab)</span></a></li>
+                <li><a href="https://www.tiktok.com/@trydrop.app" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (Drop on TikTok, opens in new tab)</span></a></li>
+                <li><a href="https://x.com/trydropapp" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (Drop on X, opens in new tab)</span></a></li>
+                <li><a href="https://www.facebook.com/profile.php?id=61591821453151" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (Drop on Facebook, opens in new tab)</span></a></li>
+                <li><a href="https://www.youtube.com/channel/UCvzbdCiHMW6ZHDe04PUEdTQ" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (Drop on YouTube, opens in new tab)</span></a></li>
+                <li><a href="https://www.linkedin.com/company/trydropapp/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (Drop on LinkedIn, opens in new tab)</span></a></li>
+            </ul>
             <div class="work-links">
               <a class="work-go" href="https://trydropapp.com" target="_blank" rel="noopener noreferrer">trydropapp.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
               <a class="work-go" href="https://apps.apple.com/us/app/drop-edm-events/id6790662825" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
@@ -175,6 +198,26 @@
             </div>
             <h3 class="work-name">Stage &amp; Sound</h3>
             <p class="work-desc">DJ sets and event promotion across Colorado's Front Range — the studio's live practice, rooted in bass music.</p>
+            <picture class="work-thumb">
+              <source type="image/webp" srcset="/img/shinpickle/decks-square-600.webp" />
+              <img src="/img/shinpickle/decks-square-600.jpg" width="600" height="600" alt="Shinpickle at the decks from behind, one DJ with arms raised, in a dim brick-walled bar." loading="lazy" decoding="async" />
+            </picture>
+            <details class="work-more">
+              <summary>The story so far &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>The live side of the studio. I DJ bass music, mostly dubstep and riddim, as half of the duo Shinpickle, and we're working toward house and downtempo sets too.</p>
+              <h4>What we've done</h4>
+              <ul>
+                <li>Won the Resident Stage at Bar Standard in the Your Shot Denver DJ competition, October 2026, in our first set as a duo.</li>
+                <li>Play on a Pioneer XDJ-RX3 and DDJ-FLX4 with rekordbox. Mixes go to SoundCloud.</li>
+              </ul>
+              <h4>What's next</h4>
+              <p>Booking gigs and back-to-back slots around Denver, and putting on nights of our own.</p>
+            </details>
+            <ul class="social-links" aria-label="Shinpickle on social media">
+                <li><a href="https://www.instagram.com/shin.pickle/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Shinpickle on Instagram, opens in new tab)</span></a></li>
+                <li><a href="https://soundcloud.com/shinpickle" target="_blank" rel="noopener noreferrer">SoundCloud<span class="sr-only"> (Shinpickle on SoundCloud, opens in new tab)</span></a></li>
+            </ul>
             <a class="work-go" href="mailto:arya@resonance-ventures.com?subject=Booking%20%26%20events">Book or collaborate <span aria-hidden="true">→</span></a>
           </article>
 
@@ -185,6 +228,19 @@
             </div>
             <h3 class="work-name">Coastline</h3>
             <p class="work-desc">A personal finance app for Coast-FIRE planning and budgeting.</p>
+            <details class="work-more">
+              <summary>How it's built &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>A personal finance app that links a real budget to a Coast-FIRE projection: change what you spend in a category and see your financial-independence date move.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>A tested TypeScript core for FIRE and Coast-FIRE math, budget waterfalls and transaction categorization, with no runtime dependencies.</li>
+                <li>An iOS app in React Native with Expo, with calculator-first onboarding and shareable result cards.</li>
+                <li>A Supabase data layer with per-user row-level security, plus bank-feed and CSV/OFX import pipelines.</li>
+              </ul>
+              <h4>What's next</h4>
+              <p>Live bank sync, net-worth tracking, and what-if scenarios.</p>
+            </details>
             <span class="work-go work-go--quiet">Not public yet</span>
           </article>
 
@@ -224,6 +280,22 @@
       <span class="foot-meta">Colorado, USA · © 2026</span>
       <a class="foot-link" href="https://trydropapp.com" target="_blank" rel="noopener noreferrer"
          aria-label="Drop app (opens in new tab)">Drop ↗</a>
+      <nav class="foot-social" aria-label="Social media">
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Drop</span>
+        <ul class="social-links" aria-label="Drop on social media">
+            <li><a href="https://www.instagram.com/trydropapp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Drop on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://www.tiktok.com/@trydrop.app" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (Drop on TikTok, opens in new tab)</span></a></li>
+            <li><a href="https://x.com/trydropapp" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (Drop on X, opens in new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61591821453151" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (Drop on Facebook, opens in new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/channel/UCvzbdCiHMW6ZHDe04PUEdTQ" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (Drop on YouTube, opens in new tab)</span></a></li>
+            <li><a href="https://www.linkedin.com/company/trydropapp/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (Drop on LinkedIn, opens in new tab)</span></a></li>
+        </ul></div>
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Shinpickle</span>
+        <ul class="social-links" aria-label="Shinpickle on social media">
+            <li><a href="https://www.instagram.com/shin.pickle/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Shinpickle on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://soundcloud.com/shinpickle" target="_blank" rel="noopener noreferrer">SoundCloud<span class="sr-only"> (Shinpickle on SoundCloud, opens in new tab)</span></a></li>
+        </ul></div>
+      </nav>
     </div>
   </footer>
 
