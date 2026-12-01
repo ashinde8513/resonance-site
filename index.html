@@ -27,7 +27,7 @@
   <!-- Resonance-curve favicon -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="icon" href="/favicon.png" sizes="180x180" type="image/png" />
-  <link rel="apple-touch-icon" href="/favicon.png" /> />
+  <link rel="apple-touch-icon" href="/favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,6 +39,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://resonance-ventures.com/#org",
     "name": "Resonance Ventures",
     "legalName": "Resonance Ventures LLC",
     "url": "https://resonance-ventures.com",
@@ -46,6 +47,12 @@
     "description": "Resonance Ventures is a Colorado venture studio, founded 2026, that builds and operates software and live experiences — including Drop, an EDM event-discovery app.",
     "email": "arya@resonance-ventures.com",
     "foundingDate": "2026",
+    "founder": {
+      "@type": "Person",
+      "@id": "https://resonance-ventures.com/founder/#arya",
+      "name": "Arya Shinde",
+      "url": "https://resonance-ventures.com/founder/"
+    },
     "address": {
       "@type": "PostalAddress",
       "addressRegion": "CO",
@@ -81,8 +88,10 @@
         </span>
         <span class="wordmark-text">Resonance Ventures</span>
       </a>
-      <nav aria-label="Site">
-        <a class="head-link" href="mailto:arya@resonance-ventures.com">arya@resonance-ventures.com</a>
+      <nav class="head-nav" aria-label="Site">
+        <a class="head-link" href="#work">Work</a>
+        <a class="head-link" href="/founder/">Founder</a>
+        <a class="head-link head-mail" href="mailto:arya@resonance-ventures.com">arya@resonance-ventures.com</a>
       </nav>
     </div>
   </header>
@@ -146,26 +155,44 @@
         <h2 class="section-title">What we're building.</h2>
 
         <div class="work-grid">
-          <a class="work-card work-card--feature" href="https://trydropapp.com" target="_blank"
-             rel="noopener noreferrer">
+          <article class="work-card work-card--feature" id="drop">
             <div class="work-meta">
               <span class="work-kind">iOS &amp; Android app</span>
               <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
             </div>
             <h3 class="work-name">Drop</h3>
             <p class="work-desc">Every EDM concert, festival, and club night — discovered, tracked, and one tap from official tickets.</p>
-            <span class="work-go" aria-hidden="true">Visit Drop <span aria-hidden="true">→</span></span>
-          </a>
+            <div class="work-links">
+              <a class="work-go" href="https://trydropapp.com" target="_blank" rel="noopener noreferrer">trydropapp.com <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="work-go" href="https://apps.apple.com/us/app/drop-edm-events/id6790662825" target="_blank" rel="noopener noreferrer">App Store <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            </div>
+          </article>
 
-          <div class="work-card">
+          <article class="work-card" id="live">
             <div class="work-meta">
               <span class="work-kind">Live &amp; events</span>
-              <span class="work-status status-soon"><span class="glow-dot status-dot" aria-hidden="true"></span>In motion</span>
+              <span class="work-status status-soon"><span class="glow-dot status-dot" aria-hidden="true"></span>In development</span>
             </div>
             <h3 class="work-name">Stage &amp; Sound</h3>
-            <p class="work-desc">Electronic sets and event promotion — the studio's live practice, currently being built across the Front Range.</p>
-            <a class="work-go" href="mailto:arya@resonance-ventures.com?subject=Booking%20%26%20events">Work with us <span aria-hidden="true">→</span></a>
-          </div>
+            <p class="work-desc">DJ sets and event promotion across Colorado's Front Range — the studio's live practice, rooted in bass music.</p>
+            <a class="work-go" href="mailto:arya@resonance-ventures.com?subject=Booking%20%26%20events">Book or collaborate <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="work-card" id="coastline">
+            <div class="work-meta">
+              <span class="work-kind">iOS app</span>
+              <span class="work-status status-soon"><span class="glow-dot status-dot" aria-hidden="true"></span>In development</span>
+            </div>
+            <h3 class="work-name">Coastline</h3>
+            <p class="work-desc">A personal finance app for Coast-FIRE planning and budgeting.</p>
+            <span class="work-go work-go--quiet">Not public yet</span>
+          </article>
+
+          <!-- PORTFOLIO SLOT: copy one <article class="work-card"> above per new product.
+               Fill: id, work-kind, status (status-live "Live" | status-soon "In development"),
+               work-name, one-line work-desc, and a work-go link only if the product is public.
+               Add the same product to /founder/ "What I've built". Only add projects the
+               status audit has cleared for public view. -->
         </div>
       </div>
     </section>
@@ -175,6 +202,7 @@
       <div class="wrap about-wrap">
         <p class="eyebrow"><span class="glow-dot" aria-hidden="true"></span>About</p>
         <p class="about-lead">Resonance Ventures is a single-member studio based in Colorado, founded in 2026 to build software and live experiences under one roof — and to own and operate them for the long haul. <span class="about-dim">Small on purpose: a tight set of bets, chosen so each one amplifies the next.</span></p>
+        <a class="work-go about-go" href="/founder/">Meet the founder <span aria-hidden="true">→</span></a>
       </div>
     </section>
 
