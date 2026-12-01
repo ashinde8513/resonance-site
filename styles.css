@@ -395,8 +395,6 @@ a { color: inherit; text-decoration: none; }
 .built-name { white-space: nowrap; font-family: var(--ff-display); font-weight: 600; font-size: 1.45rem; letter-spacing: -0.01em; }
 .built-desc { color: var(--muted); }
 .founder-meta { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 8px; }
-/* Draft-only marker for facts Arya must confirm before launch. Remove with the markers. */
-.todo { background: rgba(231, 178, 82, 0.16); color: var(--gold-hi); padding: 0 4px; border-radius: 3px; font-family: var(--ff-mono); font-size: 0.8em; }
 
 /* ── About ────────────────────────────────────────────────── */
 .about-wrap { max-width: 880px; }
