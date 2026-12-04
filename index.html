@@ -240,6 +240,32 @@
             <span class="work-go work-go--quiet">Not public yet</span>
           </article>
 
+          <article class="work-card" id="tickmark">
+            <div class="work-meta">
+              <span class="work-kind">Open-source tool</span>
+              <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="work-name">Tickmark</h3>
+            <p class="work-desc">An earnings-quality screen for US public companies, built on their own 10-K filings with the SEC.</p>
+            <details class="work-more">
+              <summary>How it works &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>Give it a ticker and it reads the company's annual reports the way a forensic accountant would: is reported profit turning into cash, are receivables outrunning sales, does the balance sheet look stressed. Each finding comes back in plain English with an auditor's tickmark beside it.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>The Beneish M-score, Altman Z'' and Piotroski F-score models, plus cash conversion and accruals, computed from SEC EDGAR's XBRL data.</li>
+                <li>Year-by-year extraction that handles restatements, amended filings and companies switching accounting tags.</li>
+                <li>A dependency-free Python tool with unit tests, and a one-page report for each company.</li>
+              </ul>
+              <h4>What's next</h4>
+              <p>A hosted version that screens any ticker on demand.</p>
+            </details>
+            <div class="work-links">
+              <a class="work-go" href="https://ashinde8513.github.io/tickmark/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="work-go" href="https://github.com/ashinde8513/tickmark" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            </div>
+          </article>
+
           <!-- PORTFOLIO SLOT: copy one <article class="work-card"> above per new product.
                Fill: id, work-kind, status (status-live "Live" | status-soon "In development"),
                work-name, one-line work-desc, and a work-go link only if the product is public.
