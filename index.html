@@ -246,7 +246,7 @@
               <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
             </div>
             <h3 class="work-name">Tickmark</h3>
-            <p class="work-desc">An earnings-quality screen for US public companies, built on their own 10-K filings with the SEC.</p>
+            <p class="work-desc">An earnings-quality screen for any US public company, built on its own 10-K filings with the SEC.</p>
             <details class="work-more">
               <summary>How it works &amp; what's next</summary>
               <h4>What it is</h4>
@@ -256,12 +256,13 @@
                 <li>The Beneish M-score, Altman Z'' and Piotroski F-score models, plus cash conversion and accruals, computed from SEC EDGAR's XBRL data.</li>
                 <li>Year-by-year extraction that handles restatements, amended filings and companies switching accounting tags.</li>
                 <li>A dependency-free Python tool with unit tests, and a one-page report for each company.</li>
+                <li>A nightly job that scores every SEC filer with a ticker, about 4,800 companies, and publishes the site.</li>
               </ul>
               <h4>What's next</h4>
-              <p>A hosted version that screens any ticker on demand.</p>
+              <p>Covering foreign companies that report under IFRS.</p>
             </details>
             <div class="work-links">
-              <a class="work-go" href="https://ashinde8513.github.io/tickmark/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="work-go" href="https://ashinde8513.github.io/tickmark/" target="_blank" rel="noopener noreferrer">Screen a company <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
               <a class="work-go" href="https://github.com/ashinde8513/tickmark" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
             </div>
           </article>
