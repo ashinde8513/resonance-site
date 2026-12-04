@@ -16,4 +16,6 @@
 
 **2026-12-04:** Tickmark card added with Arya's approval ("Yes, publish both"). Re-park holds.
 
+**2026-12-04:** Baseline and Bridge cards added and the Tickmark card refreshed, with Arya's approval (A558, A559). Re-park holds.
+
 Agents: no work here otherwise. Do not open SEO/perf PRs.
