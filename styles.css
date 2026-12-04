@@ -295,6 +295,8 @@ a { color: inherit; text-decoration: none; }
 }
 /* Flagship spans the full row; the rest fill a 2-up grid below it. */
 .work-card--feature { grid-column: 1 / -1; }
+/* a lone last card (feature card is child 1) spans the row instead of leaving a hole */
+.work-card:not(.work-card--feature):last-of-type:nth-of-type(even) { grid-column: 1 / -1; }
 .work-card { scroll-margin-top: 84px; }
 .work-card {
   display: flex;

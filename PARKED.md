@@ -14,4 +14,6 @@
 **Resumed 2026-11-30, shipped 2026-12-01, parked again.** Founder page (`/founder/`) and one card per product went live with Arya's approval (A485). Re-park holds.
 - **Adding a project:** only after the side-projects status audit clears it; one `work-card` in `index.html` `#work` plus one `<li>` in `founder/index.html` `.built-list` (slots are commented).
 
+**2026-12-04:** Tickmark card added with Arya's approval ("Yes, publish both"). Re-park holds.
+
 Agents: no work here otherwise. Do not open SEO/perf PRs.
