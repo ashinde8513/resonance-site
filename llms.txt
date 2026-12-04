@@ -9,7 +9,7 @@ its own pricing or docs.
 
 ## Key pages
 
-- [Homepage](https://resonance-ventures.com/): studio overview, what we do, product portfolio (Drop, Stage & Sound, Coastline, Tickmark), contact.
+- [Homepage](https://resonance-ventures.com/): studio overview, what we do, product portfolio (Drop, Stage & Sound, Coastline, Tickmark, Baseline, Bridge), contact.
 - [Founder](https://resonance-ventures.com/founder/): Arya Shinde, who founded and runs the studio.
 - [Drop](https://trydropapp.com): flagship product, EDM event-discovery app.
 

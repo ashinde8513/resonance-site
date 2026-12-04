@@ -246,7 +246,7 @@
               <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
             </div>
             <h3 class="work-name">Tickmark</h3>
-            <p class="work-desc">An earnings-quality screen for any US public company, built on its own 10-K filings with the SEC.</p>
+            <p class="work-desc">An earnings-quality screen for any company that files annual reports with the SEC, US or foreign, built on its own filings.</p>
             <details class="work-more">
               <summary>How it works &amp; what's next</summary>
               <h4>What it is</h4>
@@ -256,14 +256,69 @@
                 <li>The Beneish M-score, Altman Z'' and Piotroski F-score models, plus cash conversion and accruals, computed from SEC EDGAR's XBRL data.</li>
                 <li>Year-by-year extraction that handles restatements, amended filings and companies switching accounting tags.</li>
                 <li>A dependency-free Python tool with unit tests, and a one-page report for each company.</li>
-                <li>A nightly job that scores every SEC filer with a ticker, about 4,800 companies, and publishes the site.</li>
+                <li>Foreign filers that report under IFRS, such as SAP, Toyota and TSMC, mapped onto the same line items as US GAAP.</li>
+                <li>A nightly job that scores every SEC filer with a ticker, about 6,000 companies, and publishes the site.</li>
               </ul>
               <h4>What's next</h4>
-              <p>Covering foreign companies that report under IFRS.</p>
+              <p>Deriving retained earnings for the foreign filers that do not report it, so they get an Altman score too.</p>
             </details>
             <div class="work-links">
               <a class="work-go" href="https://ashinde8513.github.io/tickmark/" target="_blank" rel="noopener noreferrer">Screen a company <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
               <a class="work-go" href="https://github.com/ashinde8513/tickmark" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            </div>
+          </article>
+
+          <article class="work-card" id="baseline">
+            <div class="work-meta">
+              <span class="work-kind">Open-source tool</span>
+              <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="work-name">Baseline</h3>
+            <p class="work-desc">Earned value analysis and a schedule health check for program finance, in two pages that run entirely in the browser.</p>
+            <details class="work-more">
+              <summary>How it works &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>Paste a cost export and it finds the accounts over the variance threshold, drafts a variance report for each, and tests the reported estimate at completion against independent estimates. A second page reads a task export and scores it on the DCMA 14-point schedule checks.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>Cost and schedule variance, CPI, SPI, the to-complete index, six independent estimates at completion and earned schedule, from time-phased or snapshot data.</li>
+                <li>A schedule engine that builds the network, computes float when the file has none, and drills down from each failed check to the tasks behind it.</li>
+                <li>Two self-contained pages with no dependencies and no network code, so the data never leaves the browser tab.</li>
+                <li>Unit tests with expected values worked out by hand, and an invented sample program to try it on.</li>
+              </ul>
+              <h4>What's next</h4>
+              <p>Reading a wide export with one column per month, so no reshaping step is needed first.</p>
+            </details>
+            <div class="work-links">
+              <a class="work-go" href="https://ashinde8513.github.io/baseline/" target="_blank" rel="noopener noreferrer">Open Baseline <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="work-go" href="https://github.com/ashinde8513/baseline" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            </div>
+          </article>
+
+          <article class="work-card" id="bridge">
+            <div class="work-meta">
+              <span class="work-kind">Open-source tool</span>
+              <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="work-name">Bridge</h3>
+            <p class="work-desc">Variance bridges for finance teams: what moved a number from budget to actual, drawn as a waterfall with the commentary drafted.</p>
+            <details class="work-more">
+              <summary>How it works &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>Paste two columns of numbers and it explains the gap between them. It splits a revenue change into price, volume and mix, a cost change into rate and usage, or walks a profit and loss statement account by account, then draws the waterfall and writes a first draft of the commentary.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>Four bridge types: price, volume and mix; rate and usage; account flux with materiality thresholds; and a free-form walk.</li>
+                <li>A check on every bridge that the start plus the steps equals the end, with any difference shown as its own step.</li>
+                <li>A waterfall chart to download or copy, a driver table with drill-down, and a data export guarded against spreadsheet formula injection.</li>
+                <li>One self-contained page with no dependencies and no network code, with unit tests and invented sample data.</li>
+              </ul>
+              <h4>What's next</h4>
+              <p>A three-way split that shows the joint price and volume effect on its own, and a currency effect.</p>
+            </details>
+            <div class="work-links">
+              <a class="work-go" href="https://ashinde8513.github.io/bridge/" target="_blank" rel="noopener noreferrer">Open Bridge <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="work-go" href="https://github.com/ashinde8513/bridge" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
             </div>
           </article>
 
