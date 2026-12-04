@@ -5,3 +5,4 @@
 - **Next steps (ranked):**
   1. Re-park (PARKED.md). Next project card follows the same two commented slots.
   2. Arya: resubmit `https://resonance-ventures.com/sitemap.xml` in Google Search Console.
+- **Later 2026-12-04:** card copy updated for the hosted any-ticker version (nightly build of about 4,800 companies; link now "Screen a company"; next is IFRS filers). Re-park holds.
