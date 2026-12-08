@@ -89,3 +89,40 @@ test('no photos (Arya, 2026-12-01), details expand, social links are labelled', 
   expect(overflow).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
+
+for (const id of ['tickmark', 'baseline', 'bridge']) {
+  test(`case study /work/${id}/ loads, one h1, images sized, links resolve, no console errors`, async ({ page, request }) => {
+    const errors = trackPageErrors(page);
+    const res = await page.goto(`/work/${id}/`, { waitUntil: 'load' });
+    expect(res?.status()).toBeLessThan(400);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://resonance-ventures.com/work/${id}/`);
+    const imgs = await page.locator('main img').all();
+    for (const [i, img] of imgs.entries()) {
+      for (const attr of ['alt', 'width', 'height']) expect(await img.getAttribute(attr)).toBeTruthy();
+      // The first screenshot is the largest element at load, so it loads eagerly; every later one is lazy.
+      if (i === 0) await expect(img).toHaveAttribute('fetchpriority', 'high');
+      else await expect(img).toHaveAttribute('loading', 'lazy');
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+    }
+    // Same-site links must resolve, including the card anchor they point back to.
+    const hrefs = await page.locator('a[href^="/"], a[href^="#"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    for (const href of new Set(hrefs)) {
+      const [path, hash] = href.split('#');
+      let html = await page.content();
+      if (path) {
+        const r = await request.get(path);
+        expect(r.status(), href).toBeLessThan(400);
+        html = await r.text();
+      }
+      if (hash) expect(html, href).toContain(`id="${hash}"`);
+    }
+    for (const link of await page.locator('a[target="_blank"]').all()) await expect(link).toHaveAttribute('rel', /noopener/);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await page.goto('/index.html');
+    await expect(page.locator(`#${id} a[href="/work/${id}/"]`)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}

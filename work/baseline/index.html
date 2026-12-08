@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline case study · Resonance Ventures</title>
+  <meta name="description" content="How Baseline does earned value analysis and the DCMA 14-point schedule check in the browser: what it computes, the public standards it follows and how it was tested." />
+  <meta name="theme-color" content="#08090C" />
+
+  <meta property="og:title" content="Baseline case study · Resonance Ventures" />
+  <meta property="og:description" content="Open-source earned value and schedule health pages for program finance. How they work and how they were tested." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://resonance-ventures.com/work/baseline/" />
+  <meta property="og:image" content="https://resonance-ventures.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Resonance Ventures, a Colorado studio building software and live experiences" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Baseline case study · Resonance Ventures" />
+  <meta name="twitter:description" content="Open-source earned value and schedule health pages for program finance. How they work and how they were tested." />
+  <meta name="twitter:image" content="https://resonance-ventures.com/og-image.png" />
+  <link rel="canonical" href="https://resonance-ventures.com/work/baseline/" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" sizes="180x180" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Baseline",
+    "description": "How Baseline does earned value analysis and the DCMA 14-point schedule check in the browser: what it computes, the public standards it follows and how it was tested.",
+    "url": "https://ashinde8513.github.io/baseline/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "@id": "https://resonance-ventures.com/#org",
+      "name": "Resonance Ventures",
+      "legalName": "Resonance Ventures LLC",
+      "url": "https://resonance-ventures.com"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <a href="#top" class="skip-link">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="wordmark" href="/" aria-label="Resonance Ventures home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 18" width="34" height="16" fill="none">
+            <path d="M2 9 C6 9 6 3 10 3 C14 3 14 15 18 15 C22 15 22 5 25 5 C28 5 29 9 38 9"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="wordmark-text">Resonance Ventures</span>
+      </a>
+      <nav class="head-nav" aria-label="Site">
+        <a class="head-link" href="/#work">Work</a>
+        <a class="head-link" href="/founder/">Founder</a>
+        <a class="head-link head-mail" href="mailto:arya@resonance-ventures.com">arya@resonance-ventures.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero founder-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="glow-dot" aria-hidden="true"></span>Case study · Open-source tool</p>
+        <h1 class="hero-title">Baseline<span class="accent">.</span></h1>
+        <p class="hero-sub">Earned value analysis and a schedule health check for program finance, in two browser pages that keep the data in the tab.</p>
+        <div class="work-links">
+          <a class="work-go" href="/#baseline"><span aria-hidden="true">←</span> All work</a>
+          <a class="work-go" href="https://ashinde8513.github.io/baseline/" target="_blank" rel="noopener noreferrer">Open Baseline <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a class="work-go" href="https://github.com/ashinde8513/baseline" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+        <figure class="case-shot">
+          <a href="/work/baseline/baseline-earned-value.webp" aria-label="Baseline's earned value page with the invented Dunlin-2 sample: a summary card saying four of seven control accounts need a variance report, tiles for CPI, SPI, cost and schedule variance, and a chart of planned value, earned value and actual cost over time. (full size)">
+            <img src="/work/baseline/baseline-earned-value.webp" width="2000" height="1508" fetchpriority="high" decoding="async"
+               alt="Baseline's earned value page with the invented Dunlin-2 sample: a summary card saying four of seven control accounts need a variance report, tiles for CPI, SPI, cost and schedule variance, and a chart of planned value, earned value and actual cost over time." />
+          </a>
+          <figcaption>The earned value page with its invented sample program, the Dunlin-2 satellite bus.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="section">
+      <div class="wrap case-body">
+
+        <h2>The problem</h2>
+        <p>At month end a program cost analyst has to find the accounts that crossed a variance threshold and write a variance report for each, then judge whether the estimate at completion still holds. That work usually runs through spreadsheets.</p>
+
+        <h2>What it does</h2>
+        <p><strong>The earned value page</strong> takes a month of cost data by work package, pasted from Excel or loaded as CSV.</p>
+        <ul>
+          <li>It computes cost and schedule variance, CPI, SPI and percent complete, rolled up by control account, WBS, control account manager, organization and element of cost.</li>
+          <li>It drafts a variance analysis report for every element over threshold, with the numbers, drivers and trend filled in. Cause, impact and corrective action are left blank for a person to write: the page never invents a cause.</li>
+          <li>It sets the reported estimate at completion against six independent estimates and the to-complete performance index, and computes earned schedule with a forecast finish month.</li>
+          <li>It runs fifteen cost-side data checks, each listing the work packages that fail.</li>
+        </ul>
+        <p><strong>The schedule health page</strong> reads a task export, builds the network, computes float when the file has none, and scores the DCMA 14-point schedule checks with a drill-down from each failed check to the tasks behind it.</p>
+        <figure class="case-shot">
+          <a href="/work/baseline/baseline-schedule.webp" aria-label="Baseline's schedule health page with the invented Dunlin-2 schedule: a pass or fail mark for each of the 14 checks, tiles for the baseline execution index, critical path length index and missed tasks, and a chart of task finishes against the baseline. (full size)">
+            <img src="/work/baseline/baseline-schedule.webp" width="2000" height="1469" loading="lazy" decoding="async"
+               alt="Baseline's schedule health page with the invented Dunlin-2 schedule: a pass or fail mark for each of the 14 checks, tiles for the baseline execution index, critical path length index and missed tasks, and a chart of task finishes against the baseline." />
+          </a>
+          <figcaption>The schedule health page, scoring the invented sample schedule on the DCMA 14-point checks.</figcaption>
+        </figure>
+        <p>Both pages are single HTML files with no dependencies and no network code. A Content-Security-Policy blocks network requests, and the data is held in memory only, so it is gone when the tab closes. Both open with an invented sample, the Dunlin-2 satellite bus: 24 monthly periods, 14 work packages in 7 control accounts and a budget of $48.4M. The schedule sample has 70 tasks and 8 milestones, with 7 summary rows and 2 level-of-effort rows. Every name and number in it is made up.</p>
+
+        <h2>How the numbers are built</h2>
+        <p>Dollars are summed first, from work package up to each grouping, and every ratio is computed from the sums, so a total is never an average of ratios. A ratio with a zero base shows as a dash, never as zero or infinity. The formulas follow public sources:</p>
+        <ul>
+          <li><strong>Variances and indices:</strong> EIA-748 as read by the DoD EVMS Interpretation Guide and the DoD earned value definitions.</li>
+          <li><strong>Estimate realism:</strong> the DCMA EVMS Program Analysis Pamphlet (DCMA-EA PAM 200.1), item 5.12, which flags a gap of more than 0.10 between CPI and the to-complete index.</li>
+          <li><strong>Independent estimates at completion:</strong> the GAO Cost Estimating and Assessment Guide (GAO-20-195G).</li>
+          <li><strong>Checks on the 0/100 and 50/50 techniques:</strong> the CMS earned value measures guide. These appear as notes, not failures.</li>
+          <li><strong>Schedule health:</strong> the DCMA 14-point assessment. The page treats each goal as a prompt for a closer look, since a sound schedule can trip a check for a good reason.</li>
+        </ul>
+        <p>The variance thresholds that ship with the page are placeholders. Real thresholds come from the data requirements of a given contract, and each one can be changed.</p>
+
+        <h2>How it was tested</h2>
+        <dl class="case-stats">
+          <div><dt>tests, values worked out by hand</dt><dd>81</dd></div>
+          <div><dt>randomized runs against a separate implementation</dt><dd>600</dd></div>
+          <div><dt>random networks through the schedule engine</dt><dd>5,000</dd></div>
+        </dl>
+        <p>At publication on 4 December 2026, the 81 tests use expected values worked out by hand: 49 for the earned value page and 32 for the schedule page. They pass on Node 22 and Node 26 and run in GitHub Actions on every push.</p>
+        <p>A separate review pass matched the earned value formulas against a separate implementation in 600 randomized runs and ran the schedule engine on 5,000 random networks without finding an engine error. Its findings were fixed: 16 on the earned value page, mostly input handling, and 13 on the schedule page.</p>
+        <details class="work-more">
+          <summary>The later review rounds</summary>
+          <ul>
+            <li>A second review of those fixes found 9 more issues, all fixed.</li>
+            <li>A third review found 10, 3 of them wrong readings of plausible files. It compared the old and new code on about 100,000 generated headers, 4,000 numbers and 3,000 files.</li>
+            <li>A fourth review found 9 more, 3 of them wrong readings of plausible files, fixed and covered by tests. The same reviewer checked those fixes and found 3 smaller issues: one fixed, two recorded as known limits.</li>
+            <li>A fifth review of that last fix found it could take an unrelated column as the WBS column, and the rule was narrowed. The reviewer then ran 6,000 generated files against the last reviewed build: no file that loads in both reads differently, and no total changes.</li>
+          </ul>
+        </details>
+        <p>Both pages were also checked in a browser at 1280, 768, 375 and 320 pixels in light and dark themes, opened offline from disk with name resolution blocked, and printed to PDF. Not yet checked: Safari and Firefox, a real file download and the real print dialog.</p>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It is not a certified earned value management system and does not produce contract deliverables.</li>
+          <li>It does not open Excel workbooks. Paste the cells or save the sheet as CSV.</li>
+          <li>Periods are calendar months. Weekly periods and fiscal calendars that do not follow calendar months are not supported.</li>
+          <li>It handles one currency in US number format and refuses a decimal comma rather than misreading it.</li>
+          <li>It has no baseline history, so it cannot see replans, reserve draws or an over-target baseline.</li>
+          <li>The schedule page uses a Monday-to-Friday calendar with no holidays, and one calendar for every task.</li>
+        </ul>
+        <p>Program cost and schedule data is often proprietary or export-controlled. Keeping data in the tab does not make it right to load any data anywhere: get approval from whoever owns the data before using the pages on it.</p>
+
+      </div>
+    </article>
+
+    <section class="section section-contact">
+      <div class="wrap">
+        <div class="contact-band">
+          <h2 class="contact-title">Try the<br />sample.</h2>
+          <div class="founder-meta">
+            <a class="btn btn-primary btn-lg" href="https://ashinde8513.github.io/baseline/" target="_blank" rel="noopener noreferrer">Open Baseline <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://ashinde8513.github.io/baseline/schedule.html" target="_blank" rel="noopener noreferrer">Schedule health <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          </div>
+        </div>
+        <div class="work-links">
+          <a class="work-go" href="/#baseline"><span aria-hidden="true">←</span> Back to all work</a>
+          <a class="work-go" href="https://github.com/ashinde8513/baseline" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">Resonance Ventures LLC</span>
+      <span class="foot-meta">Colorado, USA · © 2026</span>
+      <a class="foot-link" href="https://trydropapp.com" target="_blank" rel="noopener noreferrer"
+         aria-label="Drop app (opens in new tab)">Drop ↗</a>
+      <nav class="foot-social" aria-label="Social media">
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Drop</span>
+        <ul class="social-links" aria-label="Drop on social media">
+            <li><a href="https://www.instagram.com/trydropapp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Drop on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://www.tiktok.com/@trydrop.app" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (Drop on TikTok, opens in new tab)</span></a></li>
+            <li><a href="https://x.com/trydropapp" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (Drop on X, opens in new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61591821453151" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (Drop on Facebook, opens in new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/channel/UCvzbdCiHMW6ZHDe04PUEdTQ" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (Drop on YouTube, opens in new tab)</span></a></li>
+            <li><a href="https://www.linkedin.com/company/trydropapp/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (Drop on LinkedIn, opens in new tab)</span></a></li>
+        </ul></div>
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Shinpickle</span>
+        <ul class="social-links" aria-label="Shinpickle on social media">
+            <li><a href="https://www.instagram.com/shin.pickle/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Shinpickle on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://soundcloud.com/shinpickle" target="_blank" rel="noopener noreferrer">SoundCloud<span class="sr-only"> (Shinpickle on SoundCloud, opens in new tab)</span></a></li>
+        </ul></div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

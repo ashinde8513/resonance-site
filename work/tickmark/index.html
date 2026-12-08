@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tickmark case study · Resonance Ventures</title>
+  <meta name="description" content="How Tickmark screens SEC annual filings for signs of low-quality earnings: the models it runs, how its figures are built from EDGAR data and how it was tested." />
+  <meta name="theme-color" content="#08090C" />
+
+  <meta property="og:title" content="Tickmark case study · Resonance Ventures" />
+  <meta property="og:description" content="An open-source earnings-quality screen built on companies' own SEC annual filings. How it works and how it was tested." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://resonance-ventures.com/work/tickmark/" />
+  <meta property="og:image" content="https://resonance-ventures.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Resonance Ventures, a Colorado studio building software and live experiences" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tickmark case study · Resonance Ventures" />
+  <meta name="twitter:description" content="An open-source earnings-quality screen built on companies' own SEC annual filings. How it works and how it was tested." />
+  <meta name="twitter:image" content="https://resonance-ventures.com/og-image.png" />
+  <link rel="canonical" href="https://resonance-ventures.com/work/tickmark/" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" sizes="180x180" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tickmark",
+    "description": "How Tickmark screens SEC annual filings for signs of low-quality earnings: the models it runs, how its figures are built from EDGAR data and how it was tested.",
+    "url": "https://ashinde8513.github.io/tickmark/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "@id": "https://resonance-ventures.com/#org",
+      "name": "Resonance Ventures",
+      "legalName": "Resonance Ventures LLC",
+      "url": "https://resonance-ventures.com"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <a href="#top" class="skip-link">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="wordmark" href="/" aria-label="Resonance Ventures home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 18" width="34" height="16" fill="none">
+            <path d="M2 9 C6 9 6 3 10 3 C14 3 14 15 18 15 C22 15 22 5 25 5 C28 5 29 9 38 9"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="wordmark-text">Resonance Ventures</span>
+      </a>
+      <nav class="head-nav" aria-label="Site">
+        <a class="head-link" href="/#work">Work</a>
+        <a class="head-link" href="/founder/">Founder</a>
+        <a class="head-link head-mail" href="mailto:arya@resonance-ventures.com">arya@resonance-ventures.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero founder-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="glow-dot" aria-hidden="true"></span>Case study · Open-source tool</p>
+        <h1 class="hero-title">Tickmark<span class="accent">.</span></h1>
+        <p class="hero-sub">An earnings-quality screen for companies that file annual reports with the SEC, built on each company's own filings.</p>
+        <div class="work-links">
+          <a class="work-go" href="/#tickmark"><span aria-hidden="true">←</span> All work</a>
+          <a class="work-go" href="https://ashinde8513.github.io/tickmark/" target="_blank" rel="noopener noreferrer">Screen a company <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a class="work-go" href="https://github.com/ashinde8513/tickmark" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+        <figure class="case-shot">
+          <a href="/work/tickmark/tickmark.webp" aria-label="Tickmark's page for Apple Inc.: a summary card with the Beneish M-score, Altman Z'', Piotroski F-score and cash conversion, a trend chart for each model, and the working paper's findings in plain English. (full size)">
+            <img src="/work/tickmark/tickmark.webp" width="2000" height="1313" fetchpriority="high" decoding="async"
+               alt="Tickmark's page for Apple Inc.: a summary card with the Beneish M-score, Altman Z'', Piotroski F-score and cash conversion, a trend chart for each model, and the working paper's findings in plain English." />
+          </a>
+          <figcaption>Tickmark's page for Apple Inc., built from its public SEC filings. A screen result: not an accusation and not investment advice.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="section">
+      <div class="wrap case-body">
+
+        <h2>The problem</h2>
+        <p>Reported profit can look healthy while the cash behind it never arrives. Academic models such as the Beneish M-score look for that pattern in a company's statements. Running them by hand means pulling several years of figures out of each annual report. The SEC tags for those figures also change between filers and between years.</p>
+
+        <h2>What it does</h2>
+        <p>Search for a company and Tickmark returns a one-page working paper:</p>
+        <ul>
+          <li><strong>Beneish M-score:</strong> the eight-ratio model from a 1999 study, with each index plotted against the study's averages. Scores above -1.78, the study's cut-off, are flagged for a closer look.</li>
+          <li><strong>Altman Z'':</strong> bankruptcy risk in the book-equity form, so no share price is needed.</li>
+          <li><strong>Piotroski F-score:</strong> nine pass-or-fail checks on profitability, leverage, liquidity and efficiency.</li>
+          <li><strong>Cash conversion and Sloan accruals:</strong> whether reported profit shows up as operating cash.</li>
+          <li><strong>Working-capital drift:</strong> days sales outstanding, inventory and payables over six years.</li>
+        </ul>
+        <p>Each finding is written in plain English and marked the way an auditor marks a working paper: red, look closer, or clean. The hosted site covers about 6,000 companies, US filers and foreign ones such as SAP, Toyota and TSMC, and a scheduled job rebuilds it from SEC's bulk data every night at 07:00 UTC.</p>
+        <div class="case-note">
+          <p>A flag from one of these models is not an accusation against the company, and it is not investment advice. It points to the filing worth reading and the line items worth checking.</p>
+        </div>
+
+        <h2>How the numbers are built</h2>
+        <p>The source is SEC EDGAR's XBRL company facts, read from annual reports only: forms 10-K, 20-F and 40-F with their amendments. Line items come from the us-gaap taxonomy for US filers and the IFRS taxonomy (ifrs-full) for foreign filers, mapped onto the same set of items.</p>
+        <ul>
+          <li>Flow items must cover 350 to 380 days, so quarterly figures inside an annual filing are ignored.</li>
+          <li>When a year is reported more than once, the latest filing wins, so a restatement replaces the original.</li>
+          <li>Each line item tries several us-gaap tags in priority order, year by year, because filers switch tags. The ASC 606 revenue change in 2018 is the common case.</li>
+          <li>Under IFRS, where the fallback tags differ in scope, a company's series uses one tag and leaves years without it blank rather than mixing two definitions.</li>
+          <li>Each company is read in one reporting currency, so a US-dollar convenience column beside yen never mixes into the ratios.</li>
+          <li>A Beneish index with missing inputs is set to a neutral 1.0 and labelled. With more than two missing, no M-score is shown.</li>
+          <li>Cash conversion is left blank when it would exceed 10x, which happens when net income is near zero.</li>
+        </ul>
+
+        <h2>How it was tested</h2>
+        <dl class="case-stats">
+          <div><dt>unit tests</dt><dd>26</dd></div>
+          <div><dt>companies in the first build, US filers only</dt><dd>4,790</dd></div>
+          <div><dt>seconds for that first build</dt><dd>58</dd></div>
+        </dl>
+        <p>The 26 unit tests cover extraction, each model, the findings and HTML escaping. They run in GitHub Actions on every push, with a syntax check of the page script. The first full build scored 4,790 companies and 5,807 tickers in 58 seconds.</p>
+        <p>The nightly job will not publish if fewer than 4,000 companies or 300 IFRS filers are scored, or if more than 30% are skipped. A bad SEC download cannot replace the site with a thin one.</p>
+        <p>The first build had a separate review pass, and its fixes were applied. The foreign-filer release went through a review round of its own. No randomized comparison against a separate implementation is recorded for Tickmark.</p>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It gives no verdicts and no investment advice. A screen says which filing to read and where to look.</li>
+          <li>Banks and insurers, which report no current assets and no cost of revenue, get a caveat instead of scores.</li>
+          <li>It cannot see an annual report that SEC's bulk data has not picked up. As of December 2026 that is about 175 IFRS filers, TSMC, Toyota and Sony among them, and the page says when a company's data is old.</li>
+          <li>About 94 IFRS filers tag no retained earnings, so they get no Altman Z''.</li>
+          <li>Beneish's depreciation index uses total depreciation and amortization from the cash flow statement, not depreciation alone.</li>
+          <li>XBRL tags vary by filer. Check the filing before relying on any single figure.</li>
+        </ul>
+
+      </div>
+    </article>
+
+    <section class="section section-contact">
+      <div class="wrap">
+        <div class="contact-band">
+          <h2 class="contact-title">Screen a<br />company.</h2>
+          <div class="founder-meta">
+            <a class="btn btn-primary btn-lg" href="https://ashinde8513.github.io/tickmark/" target="_blank" rel="noopener noreferrer">Open Tickmark <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/ashinde8513/tickmark" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          </div>
+        </div>
+        <div class="work-links">
+          <a class="work-go" href="/#tickmark"><span aria-hidden="true">←</span> Back to all work</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">Resonance Ventures LLC</span>
+      <span class="foot-meta">Colorado, USA · © 2026</span>
+      <a class="foot-link" href="https://trydropapp.com" target="_blank" rel="noopener noreferrer"
+         aria-label="Drop app (opens in new tab)">Drop ↗</a>
+      <nav class="foot-social" aria-label="Social media">
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Drop</span>
+        <ul class="social-links" aria-label="Drop on social media">
+            <li><a href="https://www.instagram.com/trydropapp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Drop on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://www.tiktok.com/@trydrop.app" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (Drop on TikTok, opens in new tab)</span></a></li>
+            <li><a href="https://x.com/trydropapp" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (Drop on X, opens in new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61591821453151" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (Drop on Facebook, opens in new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/channel/UCvzbdCiHMW6ZHDe04PUEdTQ" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (Drop on YouTube, opens in new tab)</span></a></li>
+            <li><a href="https://www.linkedin.com/company/trydropapp/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (Drop on LinkedIn, opens in new tab)</span></a></li>
+        </ul></div>
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Shinpickle</span>
+        <ul class="social-links" aria-label="Shinpickle on social media">
+            <li><a href="https://www.instagram.com/shin.pickle/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Shinpickle on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://soundcloud.com/shinpickle" target="_blank" rel="noopener noreferrer">SoundCloud<span class="sr-only"> (Shinpickle on SoundCloud, opens in new tab)</span></a></li>
+        </ul></div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

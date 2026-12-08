@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge case study · Resonance Ventures</title>
+  <meta name="description" content="How Bridge turns two columns of numbers into a variance bridge, a waterfall chart and draft commentary: the formulas, the conventions it follows and how it was tested." />
+  <meta name="theme-color" content="#08090C" />
+
+  <meta property="og:title" content="Bridge case study · Resonance Ventures" />
+  <meta property="og:description" content="Open-source variance bridges for finance teams, drawn as a waterfall with the commentary drafted. How it works and how it was tested." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://resonance-ventures.com/work/bridge/" />
+  <meta property="og:image" content="https://resonance-ventures.com/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Resonance Ventures, a Colorado studio building software and live experiences" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Bridge case study · Resonance Ventures" />
+  <meta name="twitter:description" content="Open-source variance bridges for finance teams, drawn as a waterfall with the commentary drafted. How it works and how it was tested." />
+  <meta name="twitter:image" content="https://resonance-ventures.com/og-image.png" />
+  <link rel="canonical" href="https://resonance-ventures.com/work/bridge/" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" sizes="180x180" type="image/png" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Bridge",
+    "description": "How Bridge turns two columns of numbers into a variance bridge, a waterfall chart and draft commentary: the formulas, the conventions it follows and how it was tested.",
+    "url": "https://ashinde8513.github.io/bridge/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Organization",
+      "@id": "https://resonance-ventures.com/#org",
+      "name": "Resonance Ventures",
+      "legalName": "Resonance Ventures LLC",
+      "url": "https://resonance-ventures.com"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <a href="#top" class="skip-link">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="wordmark" href="/" aria-label="Resonance Ventures home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 18" width="34" height="16" fill="none">
+            <path d="M2 9 C6 9 6 3 10 3 C14 3 14 15 18 15 C22 15 22 5 25 5 C28 5 29 9 38 9"
+                  stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="wordmark-text">Resonance Ventures</span>
+      </a>
+      <nav class="head-nav" aria-label="Site">
+        <a class="head-link" href="/#work">Work</a>
+        <a class="head-link" href="/founder/">Founder</a>
+        <a class="head-link head-mail" href="mailto:arya@resonance-ventures.com">arya@resonance-ventures.com</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <section class="hero founder-hero">
+      <div class="wrap">
+        <p class="eyebrow"><span class="glow-dot" aria-hidden="true"></span>Case study · Open-source tool</p>
+        <h1 class="hero-title">Bridge<span class="accent">.</span></h1>
+        <p class="hero-sub">Variance bridges for finance teams: what moved a number from budget to actual, drawn as a waterfall with a first draft of the commentary.</p>
+        <div class="work-links">
+          <a class="work-go" href="/#bridge"><span aria-hidden="true">←</span> All work</a>
+          <a class="work-go" href="https://ashinde8513.github.io/bridge/" target="_blank" rel="noopener noreferrer">Open Bridge <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          <a class="work-go" href="https://github.com/ashinde8513/bridge" target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        </div>
+        <figure class="case-shot">
+          <a href="/work/bridge/bridge.webp" aria-label="Bridge's price, volume and mix view with invented sample data for Northwind Components: a headline card stating the revenue change against plan, tiles for plan, actual and the largest drivers, and a waterfall chart stepping from plan through volume, mix, price, new items and discontinued items to actual. (full size)">
+            <img src="/work/bridge/bridge.webp" width="2000" height="1430" fetchpriority="high" decoding="async"
+               alt="Bridge's price, volume and mix view with invented sample data for Northwind Components: a headline card stating the revenue change against plan, tiles for plan, actual and the largest drivers, and a waterfall chart stepping from plan through volume, mix, price, new items and discontinued items to actual." />
+          </a>
+          <figcaption>A revenue bridge from plan to actual, using the invented sample company Northwind Components.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <article class="section">
+      <div class="wrap case-body">
+
+        <h2>The problem</h2>
+        <p>An analyst with plan and actual, or last year and this year, often has until the end of the day to explain the gap. Splitting a revenue change into price, volume and mix is standard arithmetic, but rebuilding it in a spreadsheet each month is slow. It is also easy to send a bridge whose steps do not add up.</p>
+
+        <h2>What it does</h2>
+        <p>Paste the cells from Excel and Bridge returns the waterfall chart for the deck, a driver table with drill-down, and two to four sentences of commentary for the email. It covers four kinds of bridge:</p>
+        <ul>
+          <li><strong>Price, volume and mix:</strong> why revenue or gross margin moved, split into volume, mix, price, unit cost, new items and discontinued items.</li>
+          <li><strong>Rate and usage:</strong> a two-factor cost variance, such as labor cost split into rate and hours, including the earned value convention used in program finance.</li>
+          <li><strong>Account flux:</strong> budget against actual for a list of accounts, with favorable or unfavorable on every line, a materiality test and a box for the analyst's explanation.</li>
+          <li><strong>Walk:</strong> a free-form bridge from a start value to an end value, for profit, cash or estimate-at-completion walks.</li>
+        </ul>
+        <p>The commentary is assembled from the numbers and from the explanations the analyst types. The page never guesses a cause. It is one HTML file with no dependencies and no network code, and each bridge type opens with an invented sample. Northwind Components, Tamarack Instruments, the Dunlin-2 program and all of their numbers are made up.</p>
+
+        <h2>How the numbers are built</h2>
+        <p>Every bridge is checked so that the start plus the steps equals the end. Any difference is shown: as an Unexplained step in a walk, and on the check line under every chart. The README writes out the algebra for why each split adds back to the change, to the cent.</p>
+        <ul>
+          <li><strong>Price, volume and mix</strong> are worked out on items sold in both periods. Volume uses the base average price, mix compares each item with that average, and price applies the change in price to actual units. New and discontinued items carry their whole revenue as their own steps.</li>
+          <li>When units are not comparable across items, such as hours beside licenses, volume and mix are replaced by one volume effect per item, so the bridge still ties.</li>
+          <li><strong>Rate and usage</strong> split a cost change into the change in rate on actual quantity and the change in quantity at the base rate.</li>
+          <li><strong>Account flux</strong> marks a line for explanation when its change is larger than both an amount and a percent of base. The defaults, $50,000 and 10%, are placeholders for a team's own policy.</li>
+        </ul>
+        <p>The variance definitions follow the textbook conventions in Horngren, Datar and Rajan's <em>Cost Accounting: A Managerial Emphasis</em>: flexible-budget price and efficiency variances, and sales-mix and sales-quantity variances. In the earned value convention, cost variance is BCWP minus ACWP, the standard definition used with EIA-748 earned value management systems, and a positive number is favorable.</p>
+
+        <h2>How it was tested</h2>
+        <dl class="case-stats">
+          <div><dt>tests, values worked out by hand</dt><dd>57</dd></div>
+          <div><dt>separate code reviews</dt><dd>4</dd></div>
+          <div><dt>random cases per bridge type in the first review</dt><dd>20,000</dd></div>
+        </dl>
+        <p>The 57 tests check each identity to the cent on fixtures whose expected numbers are written out by hand. They pass on Node 22 and Node 26 and run in GitHub Actions on every push.</p>
+        <p>A separate review pass matched the four calculations against a separate implementation in 20,000 random cases per type, and 30,000 random pastes produced no exception and no NaN. Its findings were fixed in two rounds.</p>
+        <details class="work-more">
+          <summary>The later review rounds</summary>
+          <ul>
+            <li>The second review ran 6,000 cases per type and 80,000 random pastes and found no calculation error. It found 12 other issues, 3 high, 4 medium and 5 low, which a third round fixed with tests.</li>
+            <li>The third review matched the earlier arithmetic on 16,000 random bridges and the header mapping on 35 layouts. It found 6 issues, all in two places, and all six were fixed with tests.</li>
+            <li>The fourth review found no regression. It ran 6,550 account flux files, 6,000 bridges for the commentary and about 200,000 export cells: every bridge tied and no row was left out without a note.</li>
+          </ul>
+        </details>
+        <p>The page was also checked in a browser with no page-level horizontal scroll at 1280, 375 and 320 pixels, opened offline from disk, and printed to PDF. Not yet checked: a real file download and clipboard write in a desktop browser, an exported file opened in Excel, Safari and Firefox, and a screen reader pass.</p>
+
+        <h2>What it does not do</h2>
+        <ul>
+          <li>It does not separate a currency effect. Convert both columns at one rate first if exchange rates moved.</li>
+          <li>It has no three-way split. The joint price and volume term sits in price, and in rate for cost, which is the textbook convention.</li>
+          <li>It reads numbers in US format only and refuses a decimal comma with an error that names the row and the column.</li>
+          <li>It does not open Excel workbooks or read semicolon-separated files. Paste the cells or save the sheet as CSV.</li>
+          <li>In account flux it recognizes computed lines such as gross profit or net income by name, so an unusual name can be left out or counted twice. The page lists every row it left out.</li>
+        </ul>
+        <p>Company financials are often confidential. The page keeps data in the tab, but that does not settle whether a given tool is approved for given data: get approval from whoever owns the data first.</p>
+
+      </div>
+    </article>
+
+    <section class="section section-contact">
+      <div class="wrap">
+        <div class="contact-band">
+          <h2 class="contact-title">Try the<br />sample.</h2>
+          <div class="founder-meta">
+            <a class="btn btn-primary btn-lg" href="https://ashinde8513.github.io/bridge/" target="_blank" rel="noopener noreferrer">Open Bridge <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/ashinde8513/bridge" target="_blank" rel="noopener noreferrer">Read the source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+          </div>
+        </div>
+        <div class="work-links">
+          <a class="work-go" href="/#bridge"><span aria-hidden="true">←</span> Back to all work</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">Resonance Ventures LLC</span>
+      <span class="foot-meta">Colorado, USA · © 2026</span>
+      <a class="foot-link" href="https://trydropapp.com" target="_blank" rel="noopener noreferrer"
+         aria-label="Drop app (opens in new tab)">Drop ↗</a>
+      <nav class="foot-social" aria-label="Social media">
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Drop</span>
+        <ul class="social-links" aria-label="Drop on social media">
+            <li><a href="https://www.instagram.com/trydropapp/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Drop on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://www.tiktok.com/@trydrop.app" target="_blank" rel="noopener noreferrer">TikTok<span class="sr-only"> (Drop on TikTok, opens in new tab)</span></a></li>
+            <li><a href="https://x.com/trydropapp" target="_blank" rel="noopener noreferrer">X<span class="sr-only"> (Drop on X, opens in new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61591821453151" target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (Drop on Facebook, opens in new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/channel/UCvzbdCiHMW6ZHDe04PUEdTQ" target="_blank" rel="noopener noreferrer">YouTube<span class="sr-only"> (Drop on YouTube, opens in new tab)</span></a></li>
+            <li><a href="https://www.linkedin.com/company/trydropapp/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (Drop on LinkedIn, opens in new tab)</span></a></li>
+        </ul></div>
+        <div class="foot-social-row"><span class="foot-social-name" aria-hidden="true">Shinpickle</span>
+        <ul class="social-links" aria-label="Shinpickle on social media">
+            <li><a href="https://www.instagram.com/shin.pickle/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (Shinpickle on Instagram, opens in new tab)</span></a></li>
+            <li><a href="https://soundcloud.com/shinpickle" target="_blank" rel="noopener noreferrer">SoundCloud<span class="sr-only"> (Shinpickle on SoundCloud, opens in new tab)</span></a></li>
+        </ul></div>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

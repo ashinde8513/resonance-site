@@ -1,0 +1,7 @@
+### 2026-12-07 — Tickmark, Baseline and Bridge case studies
+- **Changed:** three new pages, `work/tickmark/`, `work/baseline/` and `work/bridge/`, each covering the problem, what the tool does, how its numbers are built and which public sources it follows, how it was tested (figures taken from each tool repo's `README.md` and `PROJECT_STATE.md`), what it does not do, and links to the live tool and the source. Each page has one or two screenshots of the live tool (headless Chrome at 2x, WebP, under 150 KB, lazy loaded with width, height and alt). Each tool card in `index.html` `#work` gains a "Case study" link; `styles.css` gains a small case-study block; `sitemap.xml` and `llms.txt` list the pages; `tests/smoke.spec.ts` checks each page.
+- **Why:** lead request; the cards had no room for method and testing detail. The Tickmark page states that a model flag is not an accusation and not investment advice; Baseline and Bridge samples are called invented.
+- **Tested:** `npm test -- --workers=1` 22/22 passed (desktop + mobile Safari; 6 are the new case-study tests) after review fix round 1. Before the fixes, a manual check at 1280 and 375 pixels found no page-level horizontal scroll, images sized, gold focus ring visible. Outbound links are not covered by the tests.
+- **Next steps (ranked):**
+  1. Lead review, commit and the approval to publish (merging is a public deploy).
+  2. Re-park (PARKED.md) after merge.
