@@ -101,7 +101,10 @@ for (const id of ['tickmark', 'baseline', 'bridge']) {
     for (const [i, img] of imgs.entries()) {
       for (const attr of ['alt', 'width', 'height']) expect(await img.getAttribute(attr)).toBeTruthy();
       // The first screenshot is the largest element at load, so it loads eagerly; every later one is lazy.
-      if (i === 0) await expect(img).toHaveAttribute('fetchpriority', 'high');
+      if (i === 0) {
+        await expect(img).toHaveAttribute('fetchpriority', 'high');
+        expect(await img.getAttribute('loading')).not.toBe('lazy');
+      }
       else await expect(img).toHaveAttribute('loading', 'lazy');
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);

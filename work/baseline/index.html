@@ -36,7 +36,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Baseline",
-    "description": "How Baseline does earned value analysis and the DCMA 14-point schedule check in the browser: what it computes, the public standards it follows and how it was tested.",
+    "description": "Earned value analysis and a schedule health check for program finance, in two browser pages that keep the data in the tab.",
     "url": "https://ashinde8513.github.io/baseline/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any",
@@ -122,7 +122,7 @@
           </a>
           <figcaption>The schedule health page, scoring the invented sample schedule on the DCMA 14-point checks.</figcaption>
         </figure>
-        <p>Both pages are single HTML files with no dependencies and no network code. A Content-Security-Policy blocks network requests, and the data is held in memory only, so it is gone when the tab closes. Both open with an invented sample, the Dunlin-2 satellite bus: 24 monthly periods, 14 work packages in 7 control accounts and a budget of $48.4M. The schedule sample has 70 tasks and 8 milestones, with 7 summary rows and 2 level-of-effort rows. Every name and number in it is made up.</p>
+        <p>Both pages are single HTML files with no dependencies and no network code. A Content-Security-Policy blocks network requests, and the data is held in memory only, so it is gone when the tab closes. Both open with the invented Dunlin-2 satellite bus. The earned value sample has 24 monthly periods, 14 work packages in 7 control accounts and a budget of $48.4M. The schedule sample has 70 tasks and 8 milestones. Every name and number in them is made up.</p>
 
         <h2>How the numbers are built</h2>
         <p>Dollars are summed first, from work package up to each grouping, and every ratio is computed from the sums, so a total is never an average of ratios. A ratio with a zero base shows as a dash, never as zero or infinity. The formulas follow public sources:</p>
@@ -141,7 +141,7 @@
           <div><dt>randomized runs against a separate implementation</dt><dd>600</dd></div>
           <div><dt>random networks through the schedule engine</dt><dd>5,000</dd></div>
         </dl>
-        <p>At publication on 4 December 2026, the 81 tests use expected values worked out by hand: 49 for the earned value page and 32 for the schedule page. They pass on Node 22 and Node 26 and run in GitHub Actions on every push.</p>
+        <p>When Baseline was published on 4 December 2026, it had 81 tests with expected values worked out by hand: 49 for the earned value page and 32 for the schedule page. They passed on Node 22 and Node 26, and GitHub Actions runs them on every push.</p>
         <p>A separate review pass matched the earned value formulas against a separate implementation in 600 randomized runs and ran the schedule engine on 5,000 random networks without finding an engine error. Its findings were fixed: 16 on the earned value page, mostly input handling, and 13 on the schedule page.</p>
         <details class="work-more">
           <summary>The later review rounds</summary>
