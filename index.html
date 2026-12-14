@@ -326,6 +326,33 @@
             </div>
           </article>
 
+          <article class="work-card" id="headroom">
+            <div class="work-meta">
+              <span class="work-kind">Open-source tool</span>
+              <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="work-name">Headroom</h3>
+            <p class="work-desc">Contract funding and burn for cost-type government contracts: how long the money lasts, and whether the funding notice line is close, in one HTML file.</p>
+            <details class="work-more">
+              <summary>How it works &amp; what's next</summary>
+              <h4>What it is</h4>
+              <p>Paste four small tables: contract facts, funding actions, monthly actual cost and an optional forecast. It shows funds remaining, the month the money runs out, and the 75 percent notice test for the clause that applies, with the arithmetic shown. It does arithmetic only. It is not contract or legal advice, and the clauses in the contract govern.</p>
+              <h4>What I built</h4>
+              <ul>
+                <li>A chart of funded value against cumulative spend, with the run-out month under the forecast and under the trailing 3-month and 6-month averages.</li>
+                <li>The notice test under Limitation of Funds (FAR 52.232-22) or Limitation of Cost (FAR 52.232-20), with the first month-end at which it is met.</li>
+                <li>A what-if for one planned funding action, and a draft notice with every judgment left as a bracketed blank.</li>
+                <li>One self-contained page with no dependencies and no network request, with 88 tests and an invented sample contract.</li>
+              </ul>
+              <h4>What's next</h4>
+              <p>Showing the result with the flagged rows left out, next to the warning about rows that may be totals.</p>
+            </details>
+            <div class="work-links">
+              <a class="work-go" href="https://ashinde8513.github.io/headroom/" target="_blank" rel="noopener noreferrer">Open Headroom <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+              <a class="work-go" href="https://github.com/ashinde8513/headroom" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            </div>
+          </article>
+
           <!-- PORTFOLIO SLOT: copy one <article class="work-card"> above per new product.
                Fill: id, work-kind, status (status-live "Live" | status-soon "In development"),
                work-name, one-line work-desc, and a work-go link only if the product is public.
