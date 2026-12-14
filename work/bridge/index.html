@@ -128,12 +128,12 @@
 
         <h2>How it was tested</h2>
         <dl class="case-stats">
-          <div><dt>tests, values worked out by hand</dt><dd>57</dd></div>
-          <div><dt>separate code reviews</dt><dd>4</dd></div>
+          <div><dt>automated tests</dt><dd>84</dd></div>
+          <div><dt>separate code reviews of the first release</dt><dd>4</dd></div>
           <div><dt>random cases per bridge type in the first review</dt><dd>20,000</dd></div>
         </dl>
         <p>This tool was built with an AI coding assistant.</p>
-        <p>The 57 tests check each identity to the cent on fixtures whose expected numbers are written out by hand. They pass on Node 22 and Node 26 and run in GitHub Actions on every push.</p>
+        <p>Bridge had 57 tests when it was first published. As of 14 December 2026 it has 84. They check each identity to the cent on fixtures whose expected numbers are fixed values written into the tests. They pass on Node 22 and Node 26 and run in GitHub Actions on every push.</p>
         <p>A separate review pass matched the four calculations against a separate implementation in 20,000 random cases per type, and 30,000 random pastes produced no exception and no NaN. Its findings were fixed in two rounds.</p>
         <details class="work-more">
           <summary>The later review rounds</summary>
@@ -141,9 +141,11 @@
             <li>The second review ran 6,000 cases per type and 80,000 random pastes and found no calculation error. It found 12 other issues, 3 high, 4 medium and 5 low, which a third round fixed with tests.</li>
             <li>The third review matched the earlier arithmetic on 16,000 random bridges and the header mapping on 35 layouts. It found 6 issues, all in two places, and all six were fixed with tests.</li>
             <li>The fourth review found no regression. It ran 6,550 account flux files, 6,000 bridges for the commentary and about 200,000 export cells: every bridge tied and no row was left out without a note.</li>
+            <li>The rule for rows that may be totals had four review passes of its own. On 240,000 random pastes with no total rows, the last pass found no bridge that differs from the earlier published page.</li>
+            <li>The leave-out button and the keyboard and screen-reader fixes had a review, a narrow re-check, an accessibility audit and a second measurement. The fixes make the table scrollers reachable by keyboard, announce results and name each table by its heading. A final check of that release found no high or medium finding. It also found that the last accessibility round changed no figure, export or printed text in 24 page states.</li>
           </ul>
         </details>
-        <p>The page was also checked in a browser with no page-level horizontal scroll at 1280, 375 and 320 pixels, opened offline from disk, and printed to PDF. Not yet checked: a real file download and clipboard write in a desktop browser, an exported file opened in Excel, Safari and Firefox, and a screen reader pass.</p>
+        <p>The page is checked in the Chromium and WebKit builds that ship with Playwright. A first run in its Firefox build on 14 December 2026 found the page working, with one console error about a missing icon. As first published it was also checked with no page-level horizontal scroll at 1280, 375 and 320 pixels, opened offline from disk, and printed to PDF. Never checked: Safari itself on a Mac or a phone, a real screen reader, a real print dialog, a real file download and clipboard write in a desktop browser, and an exported file opened in Excel.</p>
 
         <h2>What it does not do</h2>
         <ul>
@@ -151,7 +153,8 @@
           <li>It has no three-way split. The joint price and volume term sits in price, and in rate for cost, which is the textbook convention.</li>
           <li>It reads numbers in US format only and refuses a decimal comma with an error that names the row and the column.</li>
           <li>It does not open Excel workbooks or read semicolon-separated files. Paste the cells or save the sheet as CSV.</li>
-          <li>In account flux it recognizes computed lines such as gross profit or net income by name, so an unusual name can be left out or counted twice. The page lists every row it left out.</li>
+          <li>In account flux it recognizes computed lines such as gross profit or net income by name. A real account with a similar name can be left out, and a computed line under a name it does not know, such as pre-tax income, is counted as an account. The page lists every row it left out.</li>
+          <li>It cannot always tell a total row from an item. When a counted row may be a total, the page says so under the chart. When exactly one counted row equals the sum of all the others, a button leaves it out and rebuilds the bridge, and a second button puts it back.</li>
         </ul>
         <p>Company financials are often confidential. The page keeps data in the tab, but that does not settle whether a given tool is approved for given data: get approval from whoever owns the data first.</p>
 

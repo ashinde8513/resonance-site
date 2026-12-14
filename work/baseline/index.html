@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Baseline case study · Resonance Ventures</title>
-  <meta name="description" content="How Baseline does earned value analysis and the DCMA 14-point schedule check in the browser: what it computes, the public standards it follows and how it was tested." />
+  <meta name="description" content="How Baseline does earned value analysis, the DCMA 14-point schedule check and a cost and schedule risk simulation in the browser: what it computes, the public standards it follows and how it was tested." />
   <meta name="theme-color" content="#08090C" />
 
   <meta property="og:title" content="Baseline case study · Resonance Ventures" />
-  <meta property="og:description" content="Open-source earned value and schedule health pages for program finance. How they work and how they were tested." />
+  <meta property="og:description" content="Open-source earned value, schedule health and risk pages for program finance. How they work and how they were tested." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://resonance-ventures.com/work/baseline/" />
   <meta property="og:image" content="https://resonance-ventures.com/og-image.png" />
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Resonance Ventures, a Colorado studio building software and live experiences" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Baseline case study · Resonance Ventures" />
-  <meta name="twitter:description" content="Open-source earned value and schedule health pages for program finance. How they work and how they were tested." />
+  <meta name="twitter:description" content="Open-source earned value, schedule health and risk pages for program finance. How they work and how they were tested." />
   <meta name="twitter:image" content="https://resonance-ventures.com/og-image.png" />
   <link rel="canonical" href="https://resonance-ventures.com/work/baseline/" />
 
@@ -36,7 +36,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Baseline",
-    "description": "Earned value analysis and a schedule health check for program finance, in two browser pages that keep the data in the tab.",
+    "description": "Earned value analysis, a schedule health check and a cost and schedule risk simulation for program finance, in three browser pages that keep the data in the tab.",
     "url": "https://ashinde8513.github.io/baseline/",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any",
@@ -84,7 +84,7 @@
       <div class="wrap">
         <p class="eyebrow"><span class="glow-dot" aria-hidden="true"></span>Case study · Open-source tool</p>
         <h1 class="hero-title">Baseline<span class="accent">.</span></h1>
-        <p class="hero-sub">Earned value analysis and a schedule health check for program finance, in two browser pages that keep the data in the tab.</p>
+        <p class="hero-sub">Earned value analysis, a schedule health check and a cost and schedule risk simulation for program finance, in three browser pages that keep the data in the tab.</p>
         <div class="work-links">
           <a class="work-go" href="/#baseline"><span aria-hidden="true">←</span> All work</a>
           <a class="work-go" href="https://ashinde8513.github.io/baseline/" target="_blank" rel="noopener noreferrer">Open Baseline <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
@@ -107,14 +107,15 @@
         <p>At month end a program cost analyst has to find the accounts that crossed a variance threshold and write a variance report for each, then judge whether the estimate at completion still holds. That work usually runs through spreadsheets.</p>
 
         <h2>What it does</h2>
-        <p><strong>The earned value page</strong> takes a month of cost data by work package, pasted from Excel or loaded as CSV.</p>
+        <p><strong>The earned value page</strong> takes cost data by work package, pasted from Excel or loaded as CSV. It reads one row per work package per period, a single month's report, or a wide export with one column per month.</p>
         <ul>
           <li>It computes cost and schedule variance, CPI, SPI and percent complete, rolled up by control account, WBS, control account manager, organization and element of cost.</li>
           <li>It drafts a variance analysis report for every element over threshold, with the numbers, drivers and trend filled in. Cause, impact and corrective action are left blank for a person to write: the page never invents a cause.</li>
           <li>It sets the reported estimate at completion against six independent estimates and the to-complete performance index, and computes earned schedule with a forecast finish month.</li>
           <li>It runs fifteen cost-side data checks, each listing the work packages that fail.</li>
+          <li>It leaves out total rows and parent WBS rows, so the budget is not counted twice. It finds them by id, name, position, level and figures, and a note lists the rows it left out.</li>
         </ul>
-        <p><strong>The schedule health page</strong> reads a task export, builds the network, computes float when the file has none, and scores the DCMA 14-point schedule checks with a drill-down from each failed check to the tasks behind it.</p>
+        <p><strong>The schedule health page</strong> reads a task export as CSV, Microsoft Project XML or Primavera P6 XER, builds the network, computes float when the file has none, and scores the DCMA 14-point schedule checks with a drill-down from each failed check to the tasks behind it. The Project XML and P6 XER readers were built and tested on files this project generated itself. On 11 December 2026 they also read four small public sample files. No export from a working schedule has been loaded.</p>
         <figure class="case-shot">
           <a href="/work/baseline/baseline-schedule.webp" aria-label="Baseline's schedule health page with the invented Dunlin-2 schedule: a pass or fail mark for each of the 14 checks, tiles for the baseline execution index, critical path length index and missed tasks, and a chart of task finishes against the baseline. (full size)">
             <img src="/work/baseline/baseline-schedule.webp" width="2000" height="1469" loading="lazy" decoding="async"
@@ -122,7 +123,8 @@
           </a>
           <figcaption>The schedule health page, scoring the invented sample schedule on the DCMA 14-point checks.</figcaption>
         </figure>
-        <p>Both pages are single HTML files with no dependencies and no network code. A Content-Security-Policy blocks network requests, and the data is held in memory only, so it is gone when the tab closes. Both open with the invented Dunlin-2 satellite bus. The earned value sample has 24 monthly periods, 14 work packages in 7 control accounts and a budget of $48.4M. The schedule sample has 70 tasks and 8 milestones. Every name and number in them is made up.</p>
+        <p><strong>The risk page</strong> runs a Monte Carlo simulation on three-point estimates: a low, a most likely and a high value for each cost element or task. It gives the chance of finishing within a cost and by a date, the contingency a chosen confidence level needs, and the estimates that drive the spread. Cost and schedule are separate runs.</p>
+        <p>All three pages are single HTML files with no dependencies and no network code. A Content-Security-Policy blocks network requests, and the data is held in memory only, so it is gone when the tab closes. All three open with the invented Dunlin-2 satellite bus. The earned value sample has 24 monthly periods, 14 work packages in 7 control accounts and a budget of $48.4M. The schedule sample has 70 tasks and 8 milestones. Every name and number in them is made up.</p>
 
         <h2>How the numbers are built</h2>
         <p>Dollars are summed first, from work package up to each grouping, and every ratio is computed from the sums, so a total is never an average of ratios. A ratio with a zero base shows as a dash, never as zero or infinity. The formulas follow public sources:</p>
@@ -137,12 +139,12 @@
 
         <h2>How it was tested</h2>
         <dl class="case-stats">
-          <div><dt>tests, values worked out by hand</dt><dd>81</dd></div>
+          <div><dt>automated tests across three pages</dt><dd>214</dd></div>
           <div><dt>randomized runs against a separate implementation</dt><dd>600</dd></div>
           <div><dt>random networks through the schedule engine</dt><dd>5,000</dd></div>
         </dl>
         <p>This tool was built with an AI coding assistant.</p>
-        <p>When Baseline was published on 4 December 2026, it had 81 tests with expected values worked out by hand: 49 for the earned value page and 32 for the schedule page. They passed on Node 22 and Node 26, and GitHub Actions runs them on every push.</p>
+        <p>When Baseline was published on 4 December 2026, it had 81 tests: 49 for the earned value page and 32 for the schedule page. They passed on Node 22 and Node 26. As of 14 December 2026 it has 214 tests across the three pages, and GitHub Actions runs them on every push. The expected values are fixed numbers written into the tests. In the earned value tests, each expected value has its arithmetic in a comment beside it.</p>
         <p>A separate review pass matched the earned value formulas against a separate implementation in 600 randomized runs and ran the schedule engine on 5,000 random networks without finding an engine error. Its findings were fixed: 16 on the earned value page, mostly input handling, and 13 on the schedule page.</p>
         <details class="work-more">
           <summary>The later review rounds</summary>
@@ -151,18 +153,21 @@
             <li>A third review found 10, 3 of them wrong readings of plausible files. It compared the old and new code on about 100,000 generated headers, 4,000 numbers and 3,000 files.</li>
             <li>A fourth review found 9 more, 3 of them wrong readings of plausible files, fixed and covered by tests. The same reviewer checked those fixes and found 3 smaller issues: one fixed, two recorded as known limits.</li>
             <li>A fifth review of that last fix found it could take an unrelated column as the WBS column, and the rule was narrowed. The reviewer then ran 6,000 generated files against the last reviewed build: no file that loads in both reads differently, and no total changes.</li>
+            <li>The wide paste and total-row work had 9 more review rounds. The ninth found no high finding and one medium, a README sentence that was then corrected. The risk page had 7 rounds, and the last found no high or medium finding. The schedule readers had 3.</li>
           </ul>
         </details>
-        <p>Both pages were also checked in a browser at 1280, 768, 375 and 320 pixels in light and dark themes, opened offline from disk with name resolution blocked, and printed to PDF. Not yet checked: Safari and Firefox, a real file download and the real print dialog.</p>
+        <p>The pages are checked in the Chromium and WebKit builds that ship with Playwright. A first run in its Firefox build on 14 December 2026 found each page working, with one console error about a missing icon. The earned value and schedule pages were also checked as first published at 1280, 768, 375 and 320 pixels in light and dark themes, opened offline from disk with name resolution blocked, and printed to PDF. Never checked: Safari itself on a Mac or a phone, a real screen reader, a real file download and a real print dialog.</p>
 
         <h2>What it does not do</h2>
         <ul>
           <li>It is not a certified earned value management system and does not produce contract deliverables.</li>
           <li>It does not open Excel workbooks. Paste the cells or save the sheet as CSV.</li>
+          <li>It cannot always tell a total row from a work package. A total row with nothing that ties it to its rows is counted, with no note. A real work package that equals the lines next to it can be left out, with a note.</li>
+          <li>The risk page does not model the joint confidence of cost and schedule or discrete risk events from a register.</li>
           <li>Periods are calendar months. Weekly periods and fiscal calendars that do not follow calendar months are not supported.</li>
           <li>It handles one currency in US number format and refuses a decimal comma rather than misreading it.</li>
           <li>It has no baseline history, so it cannot see replans, reserve draws or an over-target baseline.</li>
-          <li>The schedule page uses a Monday-to-Friday calendar with no holidays, and one calendar for every task.</li>
+          <li>The schedule and risk pages use a Monday-to-Friday calendar with no holidays, and one calendar for every task.</li>
         </ul>
         <p>Program cost and schedule data is often proprietary or export-controlled. Keeping data in the tab does not make it right to load any data anywhere: get approval from whoever owns the data before using the pages on it.</p>
 
@@ -176,6 +181,7 @@
           <div class="founder-meta">
             <a class="btn btn-primary btn-lg" href="https://ashinde8513.github.io/baseline/" target="_blank" rel="noopener noreferrer">Open Baseline <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
             <a class="btn btn-ghost btn-lg" href="https://ashinde8513.github.io/baseline/schedule.html" target="_blank" rel="noopener noreferrer">Schedule health <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a class="btn btn-ghost btn-lg" href="https://ashinde8513.github.io/baseline/risk.html" target="_blank" rel="noopener noreferrer">Risk <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
           </div>
         </div>
         <div class="work-links">
