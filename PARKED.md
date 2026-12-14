@@ -18,4 +18,6 @@
 
 **2026-12-04:** Baseline and Bridge cards added and the Tickmark card refreshed, with Arya's approval (A558, A559). Re-park holds.
 
+**2026-12-14:** Case-study pages for Tickmark, Baseline and Bridge published, the Baseline card refreshed, and a Headroom card added, with Arya's approval (A667, A668). Re-park holds.
+
 Agents: no work here otherwise. Do not open SEO/perf PRs.
