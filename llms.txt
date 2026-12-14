@@ -12,6 +12,9 @@ its own pricing or docs.
 - [Homepage](https://resonance-ventures.com/): studio overview, what we do, product portfolio (Drop, Stage & Sound, Coastline, Tickmark, Baseline, Bridge), contact.
 - [Founder](https://resonance-ventures.com/founder/): Arya Shinde, who founded and runs the studio.
 - [Drop](https://trydropapp.com): flagship product, EDM event-discovery app.
+- [Tickmark case study](https://resonance-ventures.com/work/tickmark/): open-source earnings-quality screen on SEC annual filings; its models, data handling, tests and limits.
+- [Baseline case study](https://resonance-ventures.com/work/baseline/): open-source earned value, DCMA 14-point schedule check and risk simulation pages; formulas, sources, tests and limits.
+- [Bridge case study](https://resonance-ventures.com/work/bridge/): open-source variance bridges with waterfall and draft commentary; formulas, tests and limits.
 
 ## Social
 
