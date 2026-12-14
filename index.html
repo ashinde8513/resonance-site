@@ -257,7 +257,7 @@
                 <li>Year-by-year extraction that handles restatements, amended filings and companies switching accounting tags.</li>
                 <li>A dependency-free Python tool with unit tests, and a one-page report for each company.</li>
                 <li>Foreign filers that report under IFRS, such as SAP, Toyota and TSMC, mapped onto the same line items as US GAAP.</li>
-                <li>A nightly job that scores every SEC filer with a ticker, about 6,000 companies, and publishes the site.</li>
+                <li>A nightly job that screens about 6,000 companies from SEC's bulk data and publishes the site.</li>
               </ul>
               <h4>What's next</h4>
               <p>Deriving retained earnings for the foreign filers that do not report it, so they get an Altman score too.</p>
@@ -275,20 +275,21 @@
               <span class="work-status status-live"><span class="glow-dot status-dot" aria-hidden="true"></span>Live</span>
             </div>
             <h3 class="work-name">Baseline</h3>
-            <p class="work-desc">Earned value analysis and a schedule health check for program finance, in two pages that run entirely in the browser.</p>
+            <p class="work-desc">Earned value analysis, a schedule health check and a risk simulation for program finance, in three pages that run entirely in the browser.</p>
             <details class="work-more">
               <summary>How it works &amp; what's next</summary>
               <h4>What it is</h4>
-              <p>Paste a cost export and it finds the accounts over the variance threshold, drafts a variance report for each, and tests the reported estimate at completion against independent estimates. A second page reads a task export and scores it on the DCMA 14-point schedule checks.</p>
+              <p>Paste a cost export and it finds the accounts over the variance threshold, drafts a variance report for each, and tests the reported estimate at completion against independent estimates. A second page reads a task export and scores it on the DCMA 14-point schedule checks. A third page runs a Monte Carlo simulation on three-point estimates of cost and schedule.</p>
               <h4>What I built</h4>
               <ul>
                 <li>Cost and schedule variance, CPI, SPI, the to-complete index, six independent estimates at completion and earned schedule, from time-phased or snapshot data.</li>
                 <li>A schedule engine that builds the network, computes float when the file has none, and drills down from each failed check to the tasks behind it.</li>
-                <li>Two self-contained pages with no dependencies and no network code, so the data never leaves the browser tab.</li>
-                <li>Unit tests with expected values worked out by hand, and an invented sample program to try it on.</li>
+                <li>Readers for schedules saved as CSV, Microsoft Project XML or Primavera P6 XER, and for cost exports with one column per month.</li>
+                <li>Three self-contained pages with no dependencies and no network code, so the data never leaves the browser tab.</li>
+                <li>214 automated tests, and an invented sample program to try it on.</li>
               </ul>
               <h4>What's next</h4>
-              <p>Reading a wide export with one column per month, so no reshaping step is needed first.</p>
+              <p>Trying the Project and P6 readers on exports from working schedules.</p>
             </details>
             <div class="work-links">
               <a class="work-go" href="/work/baseline/">Case study<span class="sr-only">: Baseline</span> <span aria-hidden="true">→</span></a>
