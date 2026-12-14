@@ -138,6 +138,7 @@
           <div><dt>companies in the first build, US filers only</dt><dd>4,790</dd></div>
           <div><dt>seconds for that first build</dt><dd>58</dd></div>
         </dl>
+        <p>This tool was built with an AI coding assistant.</p>
         <p>The 26 unit tests cover extraction, each model, the findings and HTML escaping. They run in GitHub Actions on every push, with a syntax check of the page script. The first full build scored 4,790 companies and 5,807 tickers in 58 seconds.</p>
         <p>The nightly job will not publish if fewer than 4,000 companies or 300 IFRS filers are scored, or if more than 30% are skipped. A bad SEC download cannot replace the site with a thin one.</p>
         <p>The first build had a separate review pass, and its fixes were applied. The foreign-filer release went through a review round of its own. Unlike Baseline and Bridge, Tickmark has had no randomized check against a separate implementation.</p>
